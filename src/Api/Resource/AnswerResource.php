@@ -58,7 +58,7 @@ class AnswerResource extends AbstractDatabaseResource
                         $actor->assertCan('fof.masquerade.have-profile');
                     }
 
-                    $answersData = $context->request->getParsedBody();
+                    $answersData = (array) $context->request->getParsedBody();
                     $fields = Field::query();
                     if ($actor->id !== $user->id) {
                         $actor->assertCan('fof.masquerade.view-profile');
